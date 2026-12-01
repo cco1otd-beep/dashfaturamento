@@ -1,0 +1,187 @@
+<title>Resultados de Novembro</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: relatório de rolagem única em seções largas, números grandes à esquerda e gráfico animado à direita; navy da OTD com laranja como único acento. */
+:root{--bg:#F5F6F9;--panel:#FFFFFF;--fg:#101A2C;--mut:#5B6678;--line:#DDE2EB;--acc:#E8700A;--bar:#B9C2D4;--navy:#1B2A47;--good:#1E8A52;--bad:#C2392B;--hero:#0F1A2E;--herofg:#F2F5FA;--heromut:#A9B4C8;
+--head:'Space Grotesk','Segoe UI',system-ui,sans-serif;--body:'Inter','Segoe UI',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B1423;--panel:#13213A;--fg:#EEF2F8;--mut:#9AA7BD;--line:#233553;--acc:#F28A1E;--bar:#4A5C80;--navy:#D8E0EE;--good:#4CC585;--bad:#F0776A;--hero:#08101D;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0B1423;--panel:#13213A;--fg:#EEF2F8;--mut:#9AA7BD;--line:#233553;--acc:#F28A1E;--bar:#4A5C80;--navy:#D8E0EE;--good:#4CC585;--bad:#F0776A;--hero:#08101D;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);line-height:1.55;padding-block:0;padding-left:0;padding-right:0}
+.w{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--head);margin:0;text-wrap:balance;line-height:1.1}
+.hero{background:var(--hero);color:var(--herofg);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.5rem);padding-bottom:3.5rem;position:relative;overflow:hidden}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+.hero .w{position:relative}
+.eyebrow{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);font-weight:600}
+.hero h1{font-size:clamp(2rem,5.5vw,3.6rem);margin-top:.6rem;max-width:18ch}
+.big{font-family:var(--head);font-weight:700;font-size:clamp(4rem,15vw,9rem);line-height:1;color:var(--acc);font-variant-numeric:tabular-nums;margin:1.6rem 0 .3rem}
+.hero p{color:var(--heromut);max-width:58ch;margin:.4rem 0 0}
+.hero .meta{margin-top:2rem;font-size:.8rem;color:var(--heromut)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--line);border-block:1px solid var(--line)}
+.kpi{background:var(--panel);padding:1.4rem max(16px,1.2rem)}
+.kpi .n{font-family:var(--head);font-weight:700;font-size:2.1rem;font-variant-numeric:tabular-nums;color:var(--fg)}
+.kpi .l{font-size:.85rem;color:var(--mut)}
+.d{display:inline-block;font-weight:600;font-size:.85rem;font-variant-numeric:tabular-nums}.dn{color:var(--bad)}.up{color:var(--good)}
+section{padding-block:3.2rem;border-bottom:1px solid var(--line)}
+.sg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:2.2rem;align-items:start}
+@media(max-width:760px){.sg{grid-template-columns:minmax(0,1fr)}}
+h2{font-size:clamp(1.5rem,3.4vw,2.2rem);margin-top:.5rem}
+.txt p{color:var(--mut);margin:.9rem 0 0;max-width:46ch}
+.txt p b{color:var(--fg)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:1.2rem}
+.ct{font-size:.8rem;color:var(--mut);margin-bottom:.8rem;font-weight:500}
+.leg{display:flex;gap:1rem;font-size:.78rem;color:var(--mut);margin-bottom:.8rem}.leg i{display:inline-block;width:.7rem;height:.7rem;margin-right:.35rem;vertical-align:-1px}
+/* colunas */
+.cols{display:flex;align-items:flex-end;gap:.5rem;height:240px;position:relative;padding-bottom:1.6rem}
+.col{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;position:relative}
+.col .b{width:100%;background:var(--bar);transform-origin:bottom;border-radius:2px 2px 0 0}
+.col.hl .b{background:var(--acc)}
+.col .v{font-size:.72rem;font-variant-numeric:tabular-nums;margin-bottom:.2rem;color:var(--mut)}.col.hl .v{color:var(--fg);font-weight:600}
+.col .x{position:absolute;bottom:-1.4rem;font-size:.74rem;color:var(--mut)}
+.avg{position:absolute;left:0;right:0;border-top:1.5px dashed var(--mut);opacity:.7}
+.avg span{position:absolute;right:0;top:-1.15rem;font-size:.7rem;color:var(--mut);background:var(--panel);padding-left:.3rem}
+/* grupos */
+.gr{display:flex;align-items:flex-end;gap:1.2rem;height:230px;padding-bottom:1.8rem}
+.g{flex:1;min-width:0;height:100%;display:flex;align-items:flex-end;justify-content:center;gap:4px;position:relative}
+.g .col{flex:1;max-width:46px}
+.g .x{position:absolute;bottom:-1.7rem;left:0;right:0;text-align:center;font-size:.74rem;color:var(--mut)}
+.g .dl{position:absolute;top:-.2rem;left:0;right:0;text-align:center;font-size:.8rem}
+/* barras horizontais */
+.hb{display:grid;grid-template-columns:5.2rem minmax(0,1fr);gap:.5rem .8rem;align-items:center}
+.hb .nm{font-size:.85rem;text-align:right;color:var(--fg)}
+.hb .tr{display:flex;flex-direction:column;gap:3px}
+.hb .r{display:flex;align-items:center;gap:.4rem;height:12px}
+.hb .r i{display:block;height:100%;background:var(--bar);transform-origin:left;border-radius:0 2px 2px 0}.hb .r.n i{background:var(--acc)}
+.hb .r span{font-size:.7rem;font-variant-numeric:tabular-nums;color:var(--mut)}.hb .r.n span{color:var(--fg);font-weight:600}
+.hb .gap{height:.35rem;grid-column:1/-1}
+/* animações */
+@keyframes up{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes rt{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes fd{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.go .col .b{animation:up 1s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*70ms)}
+.go .hb .r i{animation:rt 1s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*60ms)}
+.go .fade{animation:fd .7s ease both;animation-delay:calc(var(--i,0)*90ms)}
+.pre .col .b{transform:scaleY(0)}.pre .hb .r i{transform:scaleX(0)}.pre .fade{opacity:0}
+.donut{width:100%;max-width:260px;margin:0 auto;display:block}
+.donut circle{transition:stroke-dasharray 1.4s cubic-bezier(.2,.8,.2,1)}
+.lg2{display:grid;grid-template-columns:auto 1fr auto;gap:.3rem .6rem;font-size:.85rem;margin-top:1rem;align-items:center}
+.lg2 i{width:.7rem;height:.7rem;border-radius:2px;display:block}.lg2 em{font-style:normal;font-variant-numeric:tabular-nums;color:var(--mut)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem;margin-top:1.4rem}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:.9rem 1rem}
+.tile .n{font-family:var(--head);font-weight:700;font-size:1.6rem;font-variant-numeric:tabular-nums}.tile .l{font-size:.8rem;color:var(--mut)}
+.stack{display:flex;gap:2.5rem;justify-content:center;height:220px;align-items:flex-end;padding-bottom:1.8rem}
+.sc{width:96px;height:100%;display:flex;flex-direction:column;justify-content:flex-end;position:relative}
+.sc div{display:flex;align-items:center;justify-content:center;font-weight:600;font-size:.9rem;transform-origin:bottom}
+.sc .a{background:var(--acc);color:#101A2C}.sc .n{background:var(--bar);color:var(--fg)}
+.sc .x{position:absolute;bottom:-1.7rem;left:0;right:0;text-align:center;font-size:.78rem;color:var(--mut);display:block;font-weight:400}
+.go .sc div{animation:up 1s cubic-bezier(.2,.8,.2,1) both}.pre .sc div{transform:scaleY(0)}
+.att{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin-top:1.6rem}
+.att .card h3{font-size:1.1rem;margin-bottom:.4rem}.att p{margin:0;color:var(--mut);font-size:.92rem}
+.att .card{border-top:3px solid var(--acc)}
+.foot{padding-block:2rem 3rem;font-size:.8rem;color:var(--mut)}
+.tg{position:fixed;right:max(12px,env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:5;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:.45rem .7rem;font:500 .78rem var(--body);cursor:pointer}
+.tg:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.go .col .b,.go .hb .r i,.go .fade,.go .sc div{animation:none}.donut circle{transition:none}}
+</style>
+<div class="hero"><canvas id="cv" aria-hidden="true"></canvas><div class="w">
+<div class="eyebrow">OTD Logística · Operações · Resultados de novembro</div>
+<h1>Novembro fechou em <span data-c="fn" data-f="mi">R$ 6,20 mi</span></h1>
+<div class="big"><span data-c="dv" data-f="pct">−13,0%</span></div>
+<p>sobre outubro (R$ 7,12 mi). Os quatro segmentos recuaram e o mês teve 19 dias úteis, contra 21 em outubro.</p>
+<div class="meta">Apresentação à diretoria · Jonas Moraes de Oliveira, Gerente de Operações e Negócios · 01/12/2026</div>
+</div></div>
+<div class="kpis" id="kpis"></div>
+<div class="w">
+<section id="fat" data-go><div class="sg"><div class="txt"><div class="eyebrow">Faturamento</div><h2>O menor mês desde fevereiro</h2>
+<p>Novembro ficou <b>abaixo da média de 2026</b> (R$ 7,00 mi). Julho segue como o melhor mês do ano, com R$ 8,45 mi. Por dia corrido, o faturamento caiu 10,1%: R$ 206 mil contra R$ 230 mil em outubro.</p></div>
+<div class="card"><div class="ct">Faturamento mensal de 2026 (R$ milhões) · linha tracejada: média de 2026, R$ 7,00 mi</div><div class="cols" id="serie"></div></div></div></section>
+<section id="seg" data-go><div class="sg"><div class="txt"><div class="eyebrow">Por segmento</div><h2>Todos os segmentos recuaram</h2>
+<p><b>Latas</b> perdeu R$ 402 mil, <b>Autopropulsor</b> R$ 209 mil, <b>Bens de Consumo</b> R$ 175 mil e <b>Prancha</b> R$ 139 mil. A Prancha fez 9 viagens, contra 23 em outubro.</p></div>
+<div class="card"><div class="leg"><span><i style="background:var(--bar)"></i>Outubro</span><span><i style="background:var(--acc)"></i>Novembro</span></div><div class="gr" id="segc"></div><div id="segt" style="margin-top:1.4rem;font-size:.82rem;color:var(--mut)"></div></div></div></section>
+<section id="cli" data-go><div class="sg"><div class="txt"><div class="eyebrow">Clientes</div><h2>Volvo cresce; Dipesul, Ball e Scania recuam</h2>
+<p>A <b>Volvo</b> segue como maior cliente, com 24,9% do total (+7,5%). <b>Dipesul</b> caiu 54,2% e <b>Nors</b> 65,6%: juntas explicam R$ 404 mil dos R$ 925 mil que o faturamento recuou.</p></div>
+<div class="card"><div class="leg"><span><i style="background:var(--bar)"></i>Outubro</span><span><i style="background:var(--acc)"></i>Novembro</span><span>R$ mil</span></div><div class="hb" id="clic"></div></div></div></section>
+<section id="cart" data-go><div class="sg"><div class="txt"><div class="eyebrow">Carteira de clientes</div><h2>A carteira ficou mais concentrada</h2>
+<div class="tiles"><div class="tile"><div class="n" data-c="top5" data-f="p1">69,1%</div><div class="l">nos cinco maiores (outubro: 65,8%)</div></div><div class="tile"><div class="n" data-c="ncli" data-f="int">23</div><div class="l">clientes com faturamento (outubro: 29)</div></div></div>
+<p>Refriko, Ambev, Multilit, Unilever, Ocellott, Lindomar e Premier Pet faturaram em outubro e não em novembro. Entraram Gotemburgo, Mili e Magnera.</p></div>
+<div class="card"><svg class="donut" viewBox="0 0 120 120" id="dn" role="img" aria-label="Participação dos maiores clientes"></svg><div class="lg2" id="dl"></div></div></div></section>
+<section id="aut" data-go><div class="sg"><div class="txt"><div class="eyebrow">Autopropulsor</div><h2>Recua 7,1%, com Volvo em alta e Dipesul em queda</h2>
+<div class="tiles" id="apt"></div><p>A Volvo cresceu R$ 107.648 e a Laponia R$ 96.772. Dipesul (R$ 278.542 a menos) e Scania (R$ 136.520 a menos) pesaram mais.</p></div>
+<div class="card"><div class="leg"><span><i style="background:var(--bar)"></i>Outubro</span><span><i style="background:var(--acc)"></i>Novembro</span><span>R$ milhões · variação dentro do segmento</span></div><div class="gr" id="apc"></div></div></div></section>
+<section id="fro" data-go><div class="sg"><div class="txt"><div class="eyebrow">Frota e produtividade</div><h2>Menos placas faturando e menos placas na meta</h2>
+<div class="tiles" id="frt"></div><p>A frota própria respondeu por 72,7% do faturamento (77,1% em outubro). Há 26 placas cadastradas que não faturaram em novembro, contra 21 em outubro.</p></div>
+<div class="card"><div class="ct">Placas contra a meta individual (Latas, Bens e Prancha)</div><div class="leg"><span><i style="background:var(--acc)"></i>Bateram a meta</span><span><i style="background:var(--bar)"></i>Não bateram</span></div><div class="stack" id="stk"></div></div></div></section>
+<section id="apo" data-go><div class="sg"><div class="txt"><div class="eyebrow">Operações de apoio</div><h2>Repom e CT-e recuam; Ponta Grossa cresce</h2>
+<div class="tiles" id="apot"></div></div>
+<div class="card"><div class="leg"><span><i style="background:var(--bar)"></i>Outubro</span><span><i style="background:var(--acc)"></i>Novembro</span><span>R$ mil</span></div><div class="gr" id="repc"></div></div></div></section>
+<section id="att" data-go><div class="eyebrow">Pontos de atenção</div><h2>Quatro pontos para dezembro</h2>
+<div class="att"><div class="card fade" style="--i:0"><h3>Dipesul e Nors em queda</h3><p>Dipesul (−R$ 251 mil) e Nors (−R$ 153 mil) explicam R$ 404 mil dos R$ 925 mil que o faturamento recuou.</p></div>
+<div class="card fade" style="--i:1"><h3>Latas perdeu R$ 402 mil</h3><p>Ball (−R$ 164 mil), Crown (−R$ 116 mil) e Femsa (−R$ 95 mil) puxaram a queda do segmento.</p></div>
+<div class="card fade" style="--i:2"><h3>Frota com espaço para ocupar</h3><p>26 placas cadastradas não faturaram em novembro e 30 de 73 bateram a meta (41,1%).</p></div>
+<div class="card fade" style="--i:3"><h3>Acompanhamento em dezembro</h3><p>Ver se a Volvo mantém o ritmo e se Dipesul, Nors e Ball retomam volume.</p></div></div></section>
+<div class="foot">Fonte: Torre de Controle Logística, dados até 30/11/2026, consulta de 01/12/2026. O faturamento é atribuído ao mês de referência da carga. Outubro foi recalculado com a base de 01/12 (R$ 7,12 mi; no relatório de 03/11 constava R$ 7,03 mi) e novembro ainda pode receber lançamentos tardios. A meta por placa não se aplica ao Autopropulsor. Cargas de Ponta Grossa sem romaneio lançado ficam fora do faturamento até o lançamento.</div>
+</div>
+<button class="tg" id="tg" type="button">Tema</button>
+<script>
+const D={"fo": 7119980.48, "fn": 6195129.42, "dv": -12.989516791484245, "viag": [2010, 1813], "ticket": [3542.2788457711445, 3417.059801434087], "cte": [1440, 1065], "serie": [["Mar", 7.92062141], ["Abr", 7.31326937], ["Mai", 7.31997098], ["Jun", 7.892953009999999], ["Jul", 8.45309623], ["Ago", 7.34367983], ["Set", 6.55451603], ["Out", 7.119980480000001], ["Nov", 6.19512942]], "media": 6.997763076363637, "seg": [["Autopropulsor", 2.95467462, 2.7455764300000003, 391, 332], ["Latas", 2.4841567799999997, 2.08183627, 1376, 1309], ["Bens de Consumo", 1.37661646, 1.2019058599999999, 220, 163], ["Prancha", 0.30453262000000003, 0.16581085999999998, 23, 9]], "cli": [["Volvo", 1433.7877900000005, 1541.4361500000011], ["Femsa", 1125.518819999994, 1030.303379999993], ["Scania", 857.2009000000008, 720.6807699999996], ["Crown", 716.9548600000071, 600.8224100000039], ["Ball", 551.4090599999998, 387.2374399999999], ["Tirol", 355.7948600000001, 373.42501999999985], ["Colgate", 281.55469000000005, 311.60029999999995], ["Dipesul", 461.96160999999984, 211.41661000000008], ["Italac", 219.21161000000004, 190.34333999999996], ["Laponia", 66.16023, 177.9935599999999]], "share": [["Volvo", 24.8814196685499], ["Femsa", 16.630861280699328], ["Scania", 11.633022026519658], ["Crown", 9.698302799943828], ["Ball", 6.250675550858788]], "top5": [65.79893643191565, 69.0942813265715], "nCli": [29, 23], "ap": [["Volvo", 1.4337877900000005, 1.5414361500000011], ["Scania", 0.8572009000000008, 0.7206807699999995], ["Dipesul", 0.4448077799999999, 0.16626545000000006], ["Laponia", 0.06616023, 0.1629326599999999], ["Outros", 0.15271791999999992, 0.1542613999999999]], "apk": [2954674.62, 2745576.43, 391, 332], "placas": [79, 73], "bateu": [34, 30], "fatPlaca": [52725.39063291139, 47254.1505479452], "frota": [77.04738356248961, 72.70349664462687], "agr": [20.11785037927536, 20.92683803851854], "semfat": [21, 26], "rep": [["Receita das cargas", 1428.4876399999998, 1345.2656399999998], ["Pago ao agregado", 708.49364, 673.24849], ["Margem", 719.9939999999999, 672.0171499999999]], "pg": [734, 777], "cartas": [1265, 1257], "ativos": [24, 23], "repv": [-6.663506918113205, -5.825881699613444, -4.974660040702695]};
+const nf=(v,d=0)=>v.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const sg=(v,d=1)=>(v>=0?'+':'−')+nf(Math.abs(v),d)+'%';
+const pc=(a,b)=>(b/a-1)*100;
+const FM={mi:v=>'R$ '+nf(v/1e6,2)+' mi',pct:v=>sg(v),int:v=>nf(v),brl:v=>'R$ '+nf(v),p1:v=>nf(v,1)+'%'};
+const dl=(a,b)=>{const p=pc(a,b);return `<span class="d ${p>=0?'up':'dn'}">${sg(p)}</span>`};
+const $=id=>document.getElementById(id);
+// KPIs
+$('kpis').innerHTML=[['fn','mi',D.fn,'faturamento do mês',pc(D.fo,D.fn)],['viag','int',D.viag[1],'cargas e viagens',pc(...D.viag)],['tk','brl',D.ticket[1],'ticket médio por viagem',pc(...D.ticket)],['cte','int',D.cte[1],'CT-e autorizados',pc(...D.cte)]]
+ .map((k,i)=>`<div class="kpi fade" style="--i:${i}"><div class="n" data-v="${k[2]}" data-f="${k[1]}">${FM[k[1]](k[2])}</div><div class="l">${k[3]} <span class="d ${k[4]>=0?'up':'dn'}">${sg(k[4])}</span></div></div>`).join('');
+// serie
+const mx=10;
+$('serie').innerHTML=D.serie.map((s,i)=>{const h=s[1]/mx*100;return `<div class="col ${i==8?'hl':''}" style="--i:${i}"><div class="v">${nf(s[1],2)}</div><div class="b" style="height:${h*.82}%"></div><div class="x">${s[0]}</div></div>`}).join('')+`<div class="avg" style="bottom:calc(1.6rem + (100% - 1.6rem)*${D.media/mx*.82})"></div>`;
+// grupos
+function groups(id,rows,div,dec){const m=Math.max(...rows.flatMap(r=>[r[1],r[2]]));
+ $(id).innerHTML=rows.map((r,i)=>`<div class="g"><div class="dl">${dl(r[1],r[2])}</div><div class="col" style="--i:${i}"><div class="v">${nf(r[1]/div,dec)}</div><div class="b" style="height:${r[1]/m*78}%"></div></div><div class="col hl" style="--i:${i+1}"><div class="v">${nf(r[2]/div,dec)}</div><div class="b" style="height:${r[2]/m*78}%"></div></div><div class="x">${r[0]}</div></div>`).join('')}
+groups('segc',D.seg,1,2);
+$('segt').innerHTML=D.seg.map(s=>`${s[0]}: ${nf(s[3])} → ${nf(s[4])} viagens`).join(' · ');
+groups('apc',D.ap,1,2);
+groups('repc',D.rep,1,0);
+// clientes
+const cm=Math.max(...D.cli.flatMap(c=>[c[1],c[2]]));
+$('clic').innerHTML=D.cli.map((c,i)=>`<div class="nm">${c[0]}</div><div class="tr"><div class="r"><i style="width:${c[1]/cm*70}%;--i:${i}"></i><span>${nf(c[1])}</span></div><div class="r n"><i style="width:${c[2]/cm*70}%;--i:${i+1}"></i><span>${nf(c[2])} ${dl(c[1],c[2])}</span></div></div>`).join('');
+// donut
+const cols=['var(--acc)','#F6A957','#FBD3A1','var(--navy)','var(--bar)'];
+const rest=100-D.share.reduce((a,b)=>a+b[1],0);const parts=D.share.concat([['Demais clientes',rest]]);
+const cc=['#E8700A','#F6A957','#FBD3A1','#5B6B8C','#8D9AB6','#2B3B5C'];
+let off=0,sv='<g transform="rotate(-90 60 60)">';const R=44,C=2*Math.PI*R;
+parts.forEach((p,i)=>{const L=p[1]/100*C;sv+=`<circle cx="60" cy="60" r="${R}" fill="none" stroke="${cc[i]}" stroke-width="18" stroke-dasharray="0 ${C}" data-len="${L}" data-circ="${C}" stroke-dashoffset="${-off}"/>`;off+=L});
+sv+='</g><text x="60" y="58" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="14" fill="currentColor">'+nf(D.top5[1],1)+'%</text><text x="60" y="70" text-anchor="middle" font-size="5.5" fill="currentColor" opacity=".7">cinco maiores</text>';
+$('dn').innerHTML=sv;$('dn').style.color='var(--fg)';
+$('dl').innerHTML=parts.map((p,i)=>`<i style="background:${cc[i]}"></i><span>${p[0]}</span><em>${nf(p[1],1)}%</em>`).join('');
+// tiles
+const T=(n,l)=>`<div class="tile fade"><div class="n">${n}</div><div class="l">${l}</div></div>`;
+$('apt').innerHTML=T('R$ '+nf(D.apk[1]/1e6,2)+' mi','faturamento '+sg(pc(D.apk[0],D.apk[1])))+T(nf(D.apk[3]),'viagens (outubro: '+nf(D.apk[2])+')')+T('R$ '+nf(D.apk[1]/D.apk[3]),'ticket médio (outubro: R$ '+nf(D.apk[0]/D.apk[2])+')');
+$('frt').innerHTML=T(D.bateu[1]+' de '+D.placas[1],'placas bateram a meta (outubro: '+D.bateu[0]+' de '+D.placas[0]+')')+T('R$ '+nf(D.fatPlaca[1]),'por placa, '+sg(pc(...D.fatPlaca)));
+$('apot').innerHTML=T(sg(D.repv[0]),'margem do Repom (receita '+sg(D.repv[1])+', pago '+sg(D.repv[2])+')')+T(sg(pc(...D.cte)),'CT-e autorizados: '+nf(D.cte[0])+' para '+nf(D.cte[1]))+T(nf(D.pg[1]),'cargas em Ponta Grossa ('+sg(pc(...D.pg))+')')+T(nf(D.cartas[1]),'cartas frete do Repom ('+sg(pc(...D.cartas))+')');
+// pilha
+const sm=Math.max(...D.placas);
+$('stk').innerHTML=[[0,'Outubro'],[1,'Novembro']].map(([k,n])=>`<div class="sc"><div class="n" style="height:${(D.placas[k]-D.bateu[k])/sm*100*.9}%">${D.placas[k]-D.bateu[k]}</div><div class="a" style="height:${D.bateu[k]/sm*100*.9}%">${D.bateu[k]}</div><span class="x">${n}</span></div>`).join('');
+// animação
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function counters(root){if(reduce)return;root.querySelectorAll('[data-v],[data-c]').forEach(el=>{const key=el.dataset.c;const map={fn:D.fn,dv:D.dv,top5:D.top5[1],ncli:D.nCli[1]};const to=el.dataset.v?+el.dataset.v:map[key];const f=FM[el.dataset.f];const t0=performance.now();const dur=1400;(function s(t){const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);el.textContent=f(to*e);if(p<1)requestAnimationFrame(s);else el.textContent=f(to)})(t0)})}
+function donut(){document.querySelectorAll('#dn circle').forEach(c=>{c.setAttribute('stroke-dasharray',c.dataset.l+" "+c.dataset.cc)})}
+document.querySelectorAll('#dn circle').forEach(c=>{c.dataset.l=c.dataset.len;c.dataset.cc=c.dataset.circ});
+function run(el){el.classList.remove('pre');el.classList.add('go');counters(el);if(el.querySelector('#dn'))donut()}
+const secs=[...document.querySelectorAll('[data-go]')];
+const vis=el=>el.getBoundingClientRect().top<innerHeight*.9;
+const kp=$('kpis');kp.setAttribute('data-go','');secs.unshift(kp);
+document.querySelectorAll('.hero').forEach(h=>counters(h));
+if('IntersectionObserver' in window&&!reduce){
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){run(e.target);io.unobserve(e.target)}}),{threshold:.15});
+ secs.forEach(s=>{if(!vis(s))s.classList.add('pre');io.observe(s)});
+}else{secs.forEach(s=>{s.classList.add('go');if(s.querySelector('#dn'))donut()})}
+// tema
+$('tg').onclick=()=>{const r=document.documentElement;const dk=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.theme=dk?'light':'dark'};
+// fundo do hero: pontos em movimento lento
+(function(){const c=$('cv'),x=c.getContext('2d');if(!x||reduce)return;let W,H,P=[];function rs(){W=c.width=c.offsetWidth;H=c.height=c.offsetHeight;P=Array.from({length:Math.round(W/22)},()=>({x:Math.random()*W,y:Math.random()*H,v:.2+Math.random()*.6}))}rs();addEventListener('resize',rs);
+ (function f(){x.clearRect(0,0,W,H);x.fillStyle='rgba(240,138,30,.55)';P.forEach(p=>{p.x+=p.v;if(p.x>W)p.x=-20;x.fillRect(p.x,p.y,10,1.5)});requestAnimationFrame(f)})()})();
+</script>
