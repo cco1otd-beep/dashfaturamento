@@ -112,6 +112,9 @@ a{color:inherit}
   <ul class="chips"><li>Emissão de documentos</li><li>Desbloqueio do veículo</li><li>Agendamentos</li><li>Dúvidas da viagem</li></ul>
   <p class="hint">Escolha a sua operação.</p>
   <div class="cards" id="c-mon-op"></div>
+  <p class="sec">Bloqueio ou sinistro</p>
+  <p class="hint">Fale direto com a Raster, 24 horas.</p>
+  <div class="cards" id="c-raster-op"></div>
   <p class="sec">Procedimentos</p>
   <div class="cards">
     <a class="go" href="#macros"><span class="n"><svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="3"><rect x="4" y="6" width="24" height="18" rx="3"/><path d="M12 28h8"/></svg></span>Macros do tablet<span class="arr">›</span></a>
@@ -134,7 +137,8 @@ a{color:inherit}
   <ul class="chips"><li>Emissão de documentos</li><li>Desbloqueio do veículo</li><li>Agendamentos</li><li>Dúvidas da viagem</li></ul>
   <p class="hint">Escolha a sua operação.</p>
   <div class="cards" id="c-mon"></div>
-  <p class="sec">Raster (gerenciadora de risco)</p>
+  <p class="sec">Bloqueio ou sinistro</p>
+  <p class="hint">Fale direto com a Raster, 24 horas.</p>
   <div class="cards" id="c-raster"></div>
 </section>
 
@@ -232,7 +236,7 @@ const C = {
     {nome:'Prancha', quem:'Monitoramento 24 horas', tel:'41988624999', wa:'41988624999'}
   ],
   raster: [
-    {nome:'Raster', quem:'Central operacional', tel:'4934413400', wa:'49999951951'}
+    {nome:'Raster · Central 24h', quem:'Gerenciadora de risco', obs:'Veículo bloqueado, sinistro, roubo ou acidente', tel:'4930119400', wa:'49999136074'}
   ],
   frota: [
     {nome:'David', quem:'Coordenador de frota', obs:'Manutenção, pneu, socorro mecânico', tel:'13974264334', wa:'13974264334'},
@@ -333,7 +337,7 @@ document.getElementById('c-frota').innerHTML=C.frota.map(c=>card(c)).join('');
 const monH=C.mon.map(c=>card(c)).join('');
 document.getElementById('c-mon-op').innerHTML=monH;
 document.getElementById('c-mon').innerHTML=monH;
-document.getElementById('c-raster').innerHTML=C.raster.map(c=>card(c)).join('');
+document.getElementById('c-raster').innerHTML=document.getElementById('c-raster-op').innerHTML=C.raster.map(c=>card(c)).join('');
 document.getElementById('c-postos').innerHTML=POSTOS.map((p,i)=>'<div class="card"><div class="posto"><span class="pn">'+(i+1)+'</span><div><h3>'+esc(p[0])+'</h3><p class="who">'+esc(p[1])+'</p></div></div><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query='+p[2]+'"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg>Abrir no mapa</a></div>').join('');
 
 const comercial=()=>{const d=new Date(),dia=d.getDay(),h=d.getHours()+d.getMinutes()/60;return dia>=1&&dia<=5&&h>=HORA_INI&&h<HORA_FIM;};
