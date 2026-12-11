@@ -1601,3 +1601,21 @@ const OTD = (function () {
     filtroDaUrl: filtroDaUrl
   };
 })();
+
+/* Assinatura do desenvolvedor (rodapé discreto em todas as telas) */
+(function () {
+  function poe() {
+    if (document.getElementById('assinatura-dev')) return;
+    var tv = /tv|telao/i.test(location.pathname);
+    var d = document.createElement('div');
+    d.id = 'assinatura-dev';
+    d.textContent = 'Desenvolvido por Jonas Oliveira';
+    d.style.cssText = 'position:fixed;right:10px;bottom:4px;z-index:9999;pointer-events:none;' +
+      'font:500 ' + (tv ? '12px' : '11px') + '/1.2 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;' +
+      'letter-spacing:.02em;color:#F6F4F0;opacity:' + (tv ? '.45' : '.55') + ';' +
+      'text-shadow:0 1px 2px rgba(0,0,0,.6)';
+    document.body.appendChild(d);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', poe);
+  else poe();
+})();
