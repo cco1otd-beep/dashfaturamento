@@ -1242,3 +1242,42 @@ svg.mapa-sa{ max-width:100%; max-height:100%; display:block; }
   .chip-cmp small{ font-size:11px; }
   .tv-kpi .sub{ font-size:14px; }
 }
+
+
+/* ======================  MENU LATERAL (abas à esquerda)  ================= */
+body.has-sidebar{ padding-left:220px; transition:padding-left .22s var(--ease); }
+body.has-sidebar.nav-min{ padding-left:62px; }
+body.has-sidebar #tabs{
+  position:fixed; left:0; top:0; bottom:0; width:220px; margin:0; z-index:40;
+  flex-direction:column; flex-wrap:nowrap; gap:3px; padding:12px 9px 20px;
+  overflow-y:auto; overflow-x:hidden; background:#0c0b09;
+  border-right:1px solid var(--border); border-bottom:none;
+  transition:width .22s var(--ease);
+}
+body.has-sidebar.nav-min #tabs{ width:62px; }
+body.has-sidebar #tabs .tab{
+  width:100%; justify-content:flex-start; gap:11px; padding:11px 12px;
+  border-bottom:none; border-left:3px solid transparent; border-radius:8px;
+}
+body.has-sidebar #tabs .tab:hover{ background:rgba(255,255,255,.05); }
+body.has-sidebar #tabs .tab.on{ background:rgba(255,255,255,.07); border-left-color:var(--orange); }
+body.has-sidebar #tabs .tico{ font-size:16px; width:20px; text-align:center; flex:none; }
+body.has-sidebar #tabs .navtoggle{
+  display:flex; align-items:center; gap:11px; width:100%; margin-bottom:8px;
+  padding:9px 12px; border:1px solid var(--border); border-radius:8px; cursor:pointer;
+  background:none; color:var(--text-faint); font:inherit; font-size:12px; font-weight:700;
+  letter-spacing:.6px; text-transform:uppercase;
+}
+body.has-sidebar #tabs .navtoggle:hover{ color:var(--orange-soft); border-color:var(--orange); }
+body.has-sidebar #tabs .navseta{
+  font-size:20px; line-height:1; width:20px; text-align:center; flex:none;
+  transition:transform .22s var(--ease);
+}
+body.has-sidebar.nav-min #tabs .navseta{ transform:rotate(180deg); }
+body.has-sidebar.nav-min #tabs .tlabel{ display:none; }
+body.has-sidebar.nav-min #tabs .tab,
+body.has-sidebar.nav-min #tabs .navtoggle{ justify-content:center; padding-left:0; padding-right:0; }
+@media(max-width:900px){
+  body.has-sidebar{ padding-left:62px; }
+  body.has-sidebar:not(.nav-min) #tabs{ box-shadow:8px 0 30px rgba(0,0,0,.6); }
+}

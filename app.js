@@ -2288,9 +2288,23 @@
   ];
 
   function montarAbas() {
-    document.getElementById("tabs").innerHTML = ABAS.map(function (a) {
-      return '<button class="tab" data-aba="' + a.id + '">' + a.ico + " " + E(a.nome) + "</button>";
-    }).join("");
+    /* menu lateral esquerdo, recolhível (seta no topo); o estado fica salvo no navegador */
+    var guardado = null;
+    try { guardado = localStorage.getItem("otdMenuMin"); } catch (e) { }
+    var min = guardado === null ? window.innerWidth < 1100 : guardado === "1";
+    document.body.classList.add("has-sidebar");
+    document.body.classList.toggle("nav-min", min);
+    document.getElementById("tabs").innerHTML =
+      '<button class="navtoggle" id="navToggle" type="button" title="Recolher / abrir menu">' +
+      '<span class="navseta">‹</span><span class="tlabel">Menu</span></button>' +
+      ABAS.map(function (a) {
+        return '<button class="tab" data-aba="' + a.id + '" title="' + E(a.nome) + '">' +
+          '<span class="tico">' + a.ico + '</span><span class="tlabel">' + E(a.nome) + "</span></button>";
+      }).join("");
+    document.getElementById("navToggle").addEventListener("click", function () {
+      var m = document.body.classList.toggle("nav-min");
+      try { localStorage.setItem("otdMenuMin", m ? "1" : "0"); } catch (e) { }
+    });
     document.querySelectorAll(".tab").forEach(function (b) {
       b.addEventListener("click", function () { abaAtiva = b.dataset.aba; render(); });
     });
