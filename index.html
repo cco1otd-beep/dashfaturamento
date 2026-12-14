@@ -29,35 +29,32 @@
   </div>
 
   <!-- ============================ FILTROS ============================= -->
-  <div class="filterbar">
-    <div class="filterrow">
-      <span class="lbl">Mês</span>
-      <select id="selMes"></select>
-      <span class="lbl" style="min-width:auto">De</span>
-      <input type="date" id="dtDe">
-      <span class="lbl" style="min-width:auto">Até</span>
-      <input type="date" id="dtAte">
-      <span class="lbl" style="min-width:auto">Segmento</span>
-      <div class="ms" id="msSegmento"></div>
-      <span class="lbl" style="min-width:auto">Modalidade</span>
-      <select id="selMod"></select>
-      <span class="lbl" style="min-width:auto">Emitente</span>
-      <select id="selEmi"></select>
-      <button class="btn" id="btnLimpar">↺ Limpar</button>
-      <span class="spacer"></span>
-      <span class="pcount" id="contadorRegistros">—</span>
+  <div class="filterbar fb2">
+    <div class="fgrid fg-top">
+      <div class="fld"><label for="selMes">Mês</label><select id="selMes"></select></div>
+      <div class="fld"><label for="dtDe">De</label><input type="date" id="dtDe"></div>
+      <div class="fld"><label for="dtAte">Até</label><input type="date" id="dtAte"></div>
+      <div class="fld fld-presets"><label>Atalhos de período</label>
+        <div class="presets">
+          <button class="chip" data-preset="mes">Mês Atual</button>
+          <button class="chip" data-preset="anterior">Mês Anterior</button>
+          <button class="chip" data-preset="3m">Últimos 3 Meses</button>
+          <button class="chip" data-preset="ano">Ano</button>
+        </div>
+      </div>
+      <div class="fld-end">
+        <span class="pcount" id="contadorRegistros">—</span>
+        <button class="btn" id="btnLimpar">↺ Limpar filtros</button>
+      </div>
     </div>
-    <div class="filterrow">
-      <span class="lbl">Presets</span>
-      <button class="chip" data-preset="mes">Mês Atual</button>
-      <button class="chip" data-preset="anterior">Mês Anterior</button>
-      <button class="chip" data-preset="3m">Últimos 3 Meses</button>
-      <button class="chip" data-preset="ano">Ano</button>
-      <span style="width:10px"></span>
-      <div class="ms" id="msCliente"></div>
-      <div class="ms" id="msMotorista"></div>
-      <div class="ms" id="msPlaca"></div>
-      <div class="ms" id="msRota"></div>
+    <div class="fgrid fg-bottom">
+      <div class="fld"><label>Segmento</label><div class="ms" id="msSegmento"></div></div>
+      <div class="fld"><label for="selMod">Modalidade</label><select id="selMod"></select></div>
+      <div class="fld"><label for="selEmi">Emitente</label><select id="selEmi"></select></div>
+      <div class="fld"><label>Cliente</label><div class="ms" id="msCliente"></div></div>
+      <div class="fld"><label>Motorista</label><div class="ms" id="msMotorista"></div></div>
+      <div class="fld"><label>Placa</label><div class="ms" id="msPlaca"></div></div>
+      <div class="fld"><label>Rota</label><div class="ms" id="msRota"></div></div>
     </div>
   </div>
 
